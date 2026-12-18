@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useState } from "react";
 import { sections } from "@/data/sections";
 import { useActiveSection } from "@/lib/useActiveSection";
@@ -36,11 +37,26 @@ export default function Header() {
       }`}
     >
       <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-6">
-        <a href="#topo" className="group font-mono text-sm font-medium tracking-tight">
-          <span className="text-accent">~/</span>
-          <span className="transition-colors group-hover:text-accent">leonardo-oliveira</span>
-          <span aria-hidden className="ml-0.5 text-accent motion-safe:animate-pulse">
-            _
+        <a
+          href="#topo"
+          aria-label="Leonardo Oliveira — voltar ao topo"
+          className="group flex items-center gap-3 font-mono text-sm font-medium tracking-tight"
+        >
+          {/* O fundo preto da logo some sobre o fundo escuro com mix-blend: screen. */}
+          <Image
+            src="/logo.png"
+            alt=""
+            width={526}
+            height={330}
+            priority
+            className="h-9 w-auto mix-blend-screen transition-[filter] duration-300 group-hover:brightness-125"
+          />
+          <span className="hidden sm:inline">
+            <span className="text-accent">~/</span>
+            <span className="transition-colors group-hover:text-accent">leonardo-oliveira</span>
+            <span aria-hidden className="ml-0.5 text-accent motion-safe:animate-pulse">
+              _
+            </span>
           </span>
         </a>
 

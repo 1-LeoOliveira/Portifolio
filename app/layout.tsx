@@ -18,6 +18,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://01-devleonardooliveira.vercel.app"),
   title: `${site.name} — ${site.role}`,
   description: site.tagline,
   openGraph: {
