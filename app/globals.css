@@ -1,32 +1,209 @@
 @import "tailwindcss";
 
+/* Tema "terminal": fundo grafite, verde de prompt e azul de editor. */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-  --accent: #0284c7;
+  --background: #0a0e13;
+  --surface: #0f141b;
+  --surface-2: #141a23;
+  --line: #1e2631;
+  --foreground: #e6edf3;
+  --muted: #8b98a5;
+  --accent: #4ade80;
+  --accent-2: #38bdf8;
+
+  /* Cores de sintaxe usadas no terminal do topo */
+  --syn-key: #ff7b72;
+  --syn-prop: #79c0ff;
+  --syn-str: #a5e8b8;
+  --syn-num: #ffa657;
+  --syn-comment: #7d8a97;
+
+  --header-h: 64px;
+  color-scheme: dark;
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
   --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
   --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-    --accent: #38bdf8;
-  }
-}
-
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + 16px);
+  scrollbar-color: #2a3441 transparent;
+  scrollbar-width: thin;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
+}
+
+::selection {
+  background: var(--accent);
+  color: #06210f;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Grade de fundo do topo, que some nas bordas */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 30%, transparent 75%);
+}
+
+.glow {
+  background: radial-gradient(
+    600px circle at 75% 35%,
+    color-mix(in oklab, var(--accent) 10%, transparent),
+    transparent 70%
+  );
+}
+
+/* Cursor piscando */
+.caret {
+  display: inline-block;
+  width: 0.55em;
+  height: 1.1em;
+  margin-left: 2px;
+  vertical-align: -0.15em;
+  background: var(--accent);
+  animation: blink 1.05s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Ponto verde pulsando ("atual") */
+.pulse-dot {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: var(--accent);
+}
+.pulse-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--accent);
+  animation: ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+@keyframes ping {
+  75%,
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+/* Entrada do topo, uma vez ao carregar */
+[data-enter] > * {
+  animation: enter 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--i, 0) * 90ms + 80ms);
+}
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+}
+
+/* Linhas do terminal aparecendo uma a uma */
+.term-line {
+  animation: term-in 0.01s linear both;
+  animation-delay: calc(var(--l, 0) * 140ms + 700ms);
+}
+@keyframes term-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Revelação ao rolar: só quando o JS está ativo (classe .js no <html>) */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 20px, 0);
+  transition:
+    opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms),
+    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms);
+}
+.js [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Bolinha da linha do tempo acende quando o item aparece */
+.timeline-dot {
+  transition:
+    background-color 0.5s,
+    box-shadow 0.5s,
+    border-color 0.5s;
+}
+.is-in .timeline-dot,
+html:not(.js) .timeline-dot {
+  border-color: var(--accent);
+  background: var(--accent);
+  box-shadow: 0 0 0 4px color-mix(in oklab, var(--accent) 18%, transparent);
+}
+
+/* Linha animada do indicador de scroll */
+.scroll-cue-line {
+  animation: cue 2.2s cubic-bezier(0.6, 0, 0.4, 1) infinite;
+}
+@keyframes cue {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  45% {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+  55% {
+    transform: scaleY(1);
+    transform-origin: bottom;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .js [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
 }

@@ -1,85 +1,108 @@
 import Image from "next/image";
 import { featuredSystems } from "@/data/projects";
+import SectionHeading from "@/components/SectionHeading";
+
+function BrowserBar({ url }: { url?: string }) {
+  return (
+    <div className="flex items-center gap-2 border-b border-line bg-surface-2 px-4 py-2.5">
+      <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
+      <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
+      <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
+      {url && (
+        <span className="ml-3 truncate rounded bg-background px-3 py-0.5 font-mono text-[11px] text-muted">
+          {url.replace(/^https?:\/\//, "")}
+        </span>
+      )}
+    </div>
+  );
+}
 
 export default function FeaturedHighlight() {
   return (
-    <section id="destaque" className="border-y border-black/5 bg-black/[.02] dark:border-white/10 dark:bg-white/[.03]">
-      <div className="mx-auto max-w-5xl px-6 py-20">
-        <h2 className="text-sm font-mono text-accent">Em destaque</h2>
-        <h3 className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">
-          Sistemas para aviação
-        </h3>
+    <section id="destaque" className="border-t border-line bg-surface/40">
+      <div className="mx-auto max-w-5xl px-6 py-24 sm:py-28">
+        <SectionHeading id="destaque" title="Sistemas para aviação" />
 
-        <div className="mt-10 space-y-16">
+        <div className="mt-14 space-y-24">
           {featuredSystems.map((group) => (
             <div key={group.slug}>
-              <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                <h4 className="text-xl font-bold tracking-tight">{group.name}</h4>
-                {group.link && (
-                  <a
-                    href={group.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-sm font-medium text-accent hover:underline"
-                  >
-                    {group.link.replace(/^https?:\/\//, "")} ↗
-                  </a>
-                )}
+              <div data-reveal>
+                <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                  <h3 className="text-2xl font-semibold tracking-tight">{group.name}</h3>
+                  {group.link && (
+                    <a
+                      href={group.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-mono text-sm text-accent underline-offset-4 hover:underline"
+                    >
+                      {group.link.replace(/^https?:\/\//, "")} ↗
+                    </a>
+                  )}
+                </div>
+                <p className="mt-1 font-mono text-sm text-accent-2">{group.tagline}</p>
+                <p className="mt-4 max-w-3xl leading-relaxed text-muted">{group.description}</p>
               </div>
-              <p className="mt-1 text-sm font-medium text-foreground/60">{group.tagline}</p>
-              <p className="mt-4 max-w-3xl leading-relaxed text-foreground/70">
-                {group.description}
-              </p>
 
               {group.image && (
-                <div className="relative mt-8 aspect-[3/2] w-full overflow-hidden rounded-2xl border border-black/10 bg-[#0d1526] dark:border-white/10 sm:aspect-[2/1]">
-                  <Image
-                    src={group.image}
-                    alt={`Captura de tela — ${group.name}`}
-                    fill
-                    className="object-cover"
-                    sizes="100vw"
-                  />
+                <div
+                  data-reveal
+                  className="group mt-8 overflow-hidden rounded-xl border border-line bg-[#0d1526]"
+                >
+                  <BrowserBar url={group.link} />
+                  <div className="relative aspect-[3/2] w-full overflow-hidden sm:aspect-[2/1]">
+                    <Image
+                      src={group.image}
+                      alt={`Captura de tela — ${group.name}`}
+                      fill
+                      className="object-cover transition-transform duration-700 group-hover:scale-[1.02]"
+                      sizes="(min-width: 1024px) 976px, 100vw"
+                    />
+                  </div>
                 </div>
               )}
 
               <div className="mt-8 grid gap-6 sm:grid-cols-2">
-                {group.cards.map((project) => (
-                  <div
+                {group.cards.map((project, i) => (
+                  <article
                     key={project.slug}
-                    className="overflow-hidden rounded-2xl border border-black/10 bg-background dark:border-white/10"
+                    data-reveal
+                    style={{ "--d": `${i * 100}ms` } as React.CSSProperties}
+                    className="group flex flex-col overflow-hidden rounded-xl border border-line bg-background transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/50"
                   >
                     {project.image && (
-                      <div className="relative aspect-[2/1] w-full bg-[#0d1526]">
-                        <Image
-                          src={project.image}
-                          alt={`Captura de tela — ${project.name}`}
-                          fill
-                          className="object-cover"
-                          sizes="(min-width: 640px) 50vw, 100vw"
-                        />
-                      </div>
+                      <>
+                        <BrowserBar url={project.link} />
+                        <div className="relative aspect-[2/1] w-full overflow-hidden bg-[#0d1526]">
+                          <Image
+                            src={project.image}
+                            alt={`Captura de tela — ${project.name}`}
+                            fill
+                            className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                            sizes="(min-width: 640px) 50vw, 100vw"
+                          />
+                        </div>
+                      </>
                     )}
-                    <div className="p-6">
+                    <div className="flex flex-1 flex-col p-6">
                       <div className="flex items-center justify-between gap-3">
-                        <h5 className="text-lg font-semibold">{project.name}</h5>
+                        <h4 className="text-lg font-semibold">{project.name}</h4>
                         {project.status && (
-                          <span className="rounded-full bg-accent/10 px-3 py-1 text-xs font-medium text-accent">
-                            {project.status}
+                          <span className="inline-flex items-center gap-2 rounded-full border border-accent/40 bg-accent/10 px-2.5 py-1 font-mono text-[11px] text-accent">
+                            <span className="pulse-dot" aria-hidden />
+                            {project.status.toLowerCase()}
                           </span>
                         )}
                       </div>
-                      <p className="mt-1 text-sm font-medium text-foreground/60">
-                        {project.tagline}
-                      </p>
-                      <p className="mt-4 text-sm leading-relaxed text-foreground/70">
+                      <p className="mt-1 text-sm font-medium text-accent-2">{project.tagline}</p>
+                      <p className="mt-4 flex-1 text-sm leading-relaxed text-muted">
                         {project.description}
                       </p>
-                      <ul className="mt-5 flex flex-wrap gap-2">
+                      <ul className="mt-5 flex flex-wrap gap-1.5">
                         {project.stack.map((tech) => (
                           <li
                             key={tech}
-                            className="rounded-full border border-black/10 px-3 py-1 text-xs text-foreground/70 dark:border-white/15"
+                            className="rounded border border-line px-2 py-0.5 font-mono text-[11px] text-muted"
                           >
                             {tech}
                           </li>
@@ -90,13 +113,13 @@ export default function FeaturedHighlight() {
                           href={project.link}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="mt-5 inline-flex items-center gap-1 text-sm font-medium text-accent hover:underline"
+                          className="mt-5 inline-flex items-center gap-1 font-mono text-sm text-accent underline-offset-4 hover:underline"
                         >
-                          Ver site →
+                          abrir site <span aria-hidden>→</span>
                         </a>
                       )}
                     </div>
-                  </div>
+                  </article>
                 ))}
               </div>
             </div>

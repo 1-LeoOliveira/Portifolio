@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { site } from "@/data/site";
 
 const items = [
@@ -7,18 +8,30 @@ const items = [
   { key: "email", label: "E-mail", href: `mailto:${site.email}` },
 ] as const;
 
-export default function SocialLinks({ className = "" }: { className?: string }) {
+export default function SocialLinks({
+  className = "",
+  style,
+}: {
+  className?: string;
+  style?: CSSProperties;
+}) {
   return (
-    <ul className={`flex flex-wrap items-center gap-3 ${className}`}>
+    <ul style={style} className={`flex flex-wrap items-center gap-x-1 gap-y-2 ${className}`}>
       {items.map((item) => (
         <li key={item.key}>
           <a
             href={item.href}
             target={item.key === "email" ? undefined : "_blank"}
             rel="noopener noreferrer"
-            className="inline-flex items-center rounded-full border border-black/10 px-4 py-2 text-sm font-medium text-foreground/80 transition-colors hover:border-accent hover:text-accent dark:border-white/15"
+            className="group inline-flex h-11 items-center gap-1 rounded-md px-3 font-mono text-sm text-muted transition-colors hover:bg-surface hover:text-accent"
           >
-            {item.label}
+            {item.label.toLowerCase()}
+            <span
+              aria-hidden
+              className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+            >
+              ↗
+            </span>
           </a>
         </li>
       ))}

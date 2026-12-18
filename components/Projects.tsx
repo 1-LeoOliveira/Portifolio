@@ -1,21 +1,28 @@
 import { projects } from "@/data/projects";
 import ProjectCard from "@/components/ProjectCard";
+import SectionHeading from "@/components/SectionHeading";
 
 export default function Projects() {
   return (
-    <section id="projetos" className="mx-auto max-w-5xl px-6 py-20">
-      <h2 className="text-sm font-mono text-accent">Projetos</h2>
-      <h3 className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">Outros sistemas que construí</h3>
-      <p className="mt-4 max-w-2xl text-foreground/70">
-        Além dos projetos acima, também desenvolvi sites sob medida para pequenos
-        negócios e criadores de conteúdo, com foco em performance e um processo de
-        entrega rápido.
-      </p>
+    <section id="projetos" className="border-t border-line">
+      <div className="mx-auto max-w-5xl px-6 py-24 sm:py-28">
+        <SectionHeading
+          id="projetos"
+          title="Outros sistemas que construí"
+          intro="Além dos projetos acima, também desenvolvi sites sob medida para pequenos negócios e criadores de conteúdo, com foco em performance e um processo de entrega rápido."
+        />
 
-      <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {projects.map((project) => (
-          <ProjectCard key={project.slug} project={project} />
-        ))}
+        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {projects.map((project, i) => (
+            <div
+              key={project.slug}
+              data-reveal
+              style={{ "--d": `${(i % 3) * 90}ms` } as React.CSSProperties}
+            >
+              <ProjectCard project={project} />
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );

@@ -1,47 +1,81 @@
 import { experience, certifications } from "@/data/experience";
+import SectionHeading from "@/components/SectionHeading";
+import TimelineRail from "@/components/TimelineRail";
 
 export default function Experience() {
   return (
-    <section id="experiencia" className="border-t border-black/5 dark:border-white/10">
-      <div className="mx-auto max-w-5xl px-6 py-20">
-        <h2 className="text-sm font-mono text-accent">Experiência</h2>
-        <h3 className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">
-          Trajetória profissional
-        </h3>
+    <section id="experiencia" className="border-t border-line">
+      <div className="mx-auto max-w-5xl px-6 py-24 sm:py-28">
+        <SectionHeading
+          id="experiencia"
+          title="Trajetória profissional"
+          intro={`${experience.length} empresas desde 2016, do suporte técnico ao desenvolvimento full stack.`}
+        />
 
-        <ol className="mt-10 space-y-8 border-l border-black/10 pl-6 dark:border-white/15">
-          {experience.map((job) => (
-            <li key={`${job.company}-${job.period}`} className="relative">
-              <span className="absolute -left-[29px] top-1.5 h-2.5 w-2.5 rounded-full bg-accent" />
-              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                <h4 className="text-lg font-semibold">{job.role}</h4>
-                <span className="text-sm text-foreground/50">{job.period}</span>
-              </div>
-              <p className="text-sm font-medium text-foreground/60">{job.company}</p>
-              <ul className="mt-3 space-y-1.5 text-sm leading-relaxed text-foreground/70">
-                {job.bullets.map((bullet) => (
-                  <li key={bullet} className="flex gap-2">
-                    <span className="text-accent">–</span>
-                    <span>{bullet}</span>
-                  </li>
-                ))}
-              </ul>
-            </li>
-          ))}
-        </ol>
+        <div className="relative mt-14">
+          <TimelineRail />
+          <ol className="space-y-6">
+            {experience.map((job) => (
+              <li key={`${job.company}-${job.period}`} data-reveal className="relative pl-10">
+                <span
+                  aria-hidden
+                  className="timeline-dot absolute top-7 left-0 h-[11px] w-[11px] rounded-full border-2 border-line bg-background"
+                />
+                <article
+                  className={`rounded-xl border p-6 transition-all duration-300 hover:-translate-y-0.5 ${
+                    job.current
+                      ? "border-accent/40 bg-gradient-to-br from-accent/[.06] to-transparent hover:border-accent/70"
+                      : "border-line bg-surface/50 hover:border-muted/40"
+                  }`}
+                >
+                  <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
+                    <div>
+                      <h3 className="text-lg font-semibold">{job.role}</h3>
+                      <p className="mt-0.5 font-mono text-sm text-accent-2">
+                        @ {job.company}
+                        {job.client && <span className="text-muted"> · alocado no {job.client}</span>}
+                      </p>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      {job.current && (
+                        <span className="inline-flex items-center gap-2 rounded-full border border-accent/40 bg-accent/10 px-2.5 py-1 font-mono text-[11px] text-accent">
+                          <span className="pulse-dot" aria-hidden />
+                          cargo atual
+                        </span>
+                      )}
+                      <span className="font-mono text-xs text-muted">{job.period}</span>
+                    </div>
+                  </div>
+                  <ul className="mt-4 space-y-2 text-sm leading-relaxed text-muted">
+                    {job.bullets.map((bullet) => (
+                      <li key={bullet} className="flex gap-3">
+                        <span aria-hidden className="font-mono text-accent">
+                          ▹
+                        </span>
+                        <span>{bullet}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+              </li>
+            ))}
+          </ol>
+        </div>
 
-        <div className="mt-14">
-          <h4 className="text-xs font-semibold uppercase tracking-wide text-foreground/50">
-            Certificações
-          </h4>
+        <div className="mt-16">
+          <h3 data-reveal className="font-mono text-xs text-muted">
+            {"// certificações"}
+          </h3>
           <ul className="mt-4 grid gap-3 sm:grid-cols-3">
-            {certifications.map((cert) => (
+            {certifications.map((cert, i) => (
               <li
                 key={cert.name}
-                className="rounded-xl border border-black/10 p-4 text-sm dark:border-white/10"
+                data-reveal
+                style={{ "--d": `${i * 80}ms` } as React.CSSProperties}
+                className="rounded-xl border border-line bg-surface/50 p-4 text-sm transition-colors hover:border-accent/50"
               >
                 <p className="font-medium">{cert.name}</p>
-                <p className="mt-1 text-foreground/60">
+                <p className="mt-1 font-mono text-xs text-muted">
                   {cert.issuer} · {cert.year}
                 </p>
               </li>

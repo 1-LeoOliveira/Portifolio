@@ -2,14 +2,29 @@ export type Job = {
   role: string;
   company: string;
   period: string;
+  /** Onde a pessoa trabalha alocada, quando é diferente da empresa contratante. */
+  client?: string;
+  current?: boolean;
   bullets: string[];
 };
 
 export const experience: Job[] = [
   {
+    role: "Analista de Desenvolvimento",
+    company: "BRD Soluções e Tecnologia",
+    period: "10/2026 – Atual",
+    client: "DETRAN-SC",
+    current: true,
+    bullets: [
+      "Atuação como desenvolvedor full stack júnior alocado no DETRAN-SC (Departamento Estadual de Trânsito de Santa Catarina).",
+      "Desenvolvimento de novas aplicações para atender às demandas do órgão.",
+      "Manutenção, correção e evolução de sistemas em produção.",
+    ],
+  },
+  {
     role: "Analista de Suporte I",
     company: "Focalle",
-    period: "04/2026 – Atual",
+    period: "04/2026 – 09/2026",
     bullets: [
       "Administração de bancos de dados, com foco em integridade, desempenho e disponibilidade.",
       "Manutenção e correção de ambientes Docker e atualização de firmware.",
@@ -49,6 +64,8 @@ export const experience: Job[] = [
     ],
   },
 ];
+
+export const currentJob = experience.find((job) => job.current) ?? experience[0];
 
 export const certifications = [
   { name: "Python para Desenvolvimento Web (Django)", issuer: "Udemy", year: "2023" },
